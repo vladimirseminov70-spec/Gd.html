@@ -1,0 +1,65 @@
+```html
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Clicker Game</title> 
+    <style>     
+        body {         
+            text-align: center;     
+        }     
+        button {         
+            padding: 10px 20px;         
+            margin: 10px;     
+        } 
+    </style> 
+</head> 
+<body> 
+    <h1>Clicker Game</h1> 
+    <p>Click Count: <span id="clickCount">0</span></p> 
+    <p>Clicks per second: <span id="clicksPerSecond">0</span></p> 
+    <button onclick="addClick()">Click Me!</button> 
+    <button onclick="buyUpgrade()">Buy Upgrade (5000 clicks)</button> 
+    <button onclick="buyAutoClick()">Buy Auto Click (1000 clicks)</button> 
+    <script>     
+        let clickCount = 0;     
+        let clicksPerSecond = 0;     
+        let upgrades = 0;     
+        let autoClicks = 0;      
+
+        function addClick() {         
+            clickCount++;         
+            document.getElementById('clickCount').innerText = clickCount;     
+        }      
+
+        function buyUpgrade() {         
+            if (clickCount >= 5000) {             
+                clickCount -= 5000;             
+                upgrades++;             
+                clicksPerSecond += 10;             
+                document.getElementById('clickCount').innerText = clickCount;             
+                document.getElementById('clicksPerSecond').innerText = clicksPerSecond;         
+            } else {             
+                alert('Not enough clicks to buy upgrade!');         
+            }     
+        }      
+
+        function buyAutoClick() {         
+            if (clickCount >= 1000) {             
+                clickCount -= 1000;             
+                autoClicks++;             
+                document.getElementById('clickCount').innerText = clickCount;             
+                setInterval(function() {                 
+                    clickCount += autoClicks;                 
+                    document.getElementById('clickCount').innerText = clickCount;             
+                }, 1000);         
+            } else {             
+                alert('Not enough clicks to buy auto click!');         
+            }     
+        } 
+    </script> 
+</body> 
+</html> 
+```
