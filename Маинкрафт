@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iMe 3D Minecraft</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        canvas { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <!-- Подключаем движок Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        // 1. Создаем сцену
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x87ceeb); // Голубое небо
+
+        // 2. Камера
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+        camera.position.y = 2;
+
+        // 3. Рендерер (рисовальщик)
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // 4. Добавляем землю (зеленый куб)
+        const geometry = new THREE.BoxGeometry(10, 1, 10);
+        const material = new THREE.MeshBasicMaterial({ color: 0x228b22 });
+        const ground = new THREE.Mesh(geometry, material);
+        ground.position.y = -1;
+        scene.add(ground);
+
+        // 5. Добавляем один блок земли
+        const blockGeo = new THREE.BoxGeometry(1, 1, 1);
+        const blockMat = new THREE.MeshBasicMaterial({ color: 0x8b4513 });
+        const block = new THREE.Mesh(blockGeo, blockMat);
+        scene.add(block);
+
+        // Анимация (вращение для теста)
+        function animate() {
+            requestAnimationFrame(animate);
+            block.rotation.y += 0.01; // Блок будет крутиться
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Поддержка изменения размера экрана
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+</body>
+</html>
